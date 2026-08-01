@@ -72,6 +72,33 @@ if (!parsed.success) {
 
 const raw = parsed.data;
 
+/**
+ * The defaults above exist so `npm run dev` works with an empty .env. Every one
+ * of them is wrong — and the JWT secrets are actively dangerous — in production,
+ * where they are public knowledge in the repository. Refuse to boot rather than
+ * silently serving with forgeable tokens or dialling a localhost database that
+ * cannot exist on a managed host.
+ */
+const PRODUCTION_REQUIRED = [
+  ['MONGODB_URI', 'mongodb://127.0.0.1:27017/dayedes', 'your MongoDB Atlas connection string'],
+  ['JWT_ACCESS_SECRET', 'dayedes-dev-access-secret-change-me', 'a random 64-character secret'],
+  ['JWT_REFRESH_SECRET', 'dayedes-dev-refresh-secret-change-me', 'a different random 64-character secret'],
+];
+
+if (raw.NODE_ENV === 'production') {
+  const unset = PRODUCTION_REQUIRED.filter(([key, devDefault]) => raw[key] === devDefault);
+  if (unset.length) {
+    const lines = unset.map(([key, , hint]) => `  - ${key} is unset — set it to ${hint}`).join('\n');
+    // eslint-disable-next-line no-console
+    console.error(
+      `Refusing to start in production with development defaults:\n${lines}\n\n` +
+        'Generate a secret with:\n' +
+        "  node -e \"console.log(require('crypto').randomBytes(48).toString('hex'))\"\n",
+    );
+    process.exit(1);
+  }
+}
+
 export const env = {
   ...raw,
   isProd: raw.NODE_ENV === 'production',
