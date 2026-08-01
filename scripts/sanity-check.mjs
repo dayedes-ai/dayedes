@@ -382,7 +382,11 @@ function checkEnv() {
       for (const m of source.matchAll(/process\.env\.([A-Z0-9_]+)/g)) used.add(m[1]);
       for (const m of source.matchAll(/import\.meta\.env\.(VITE_[A-Z0-9_]+)/g)) used.add(m[1]);
     }
-    const builtin = new Set(['NODE_ENV', 'PORT', 'CI', 'MONGO_TEST_URI', 'npm_package_version', 'MODE', 'DEV', 'PROD']);
+    // Injected by the runtime or the platform — never declared by the app.
+    const builtin = new Set([
+      'NODE_ENV', 'PORT', 'CI', 'MONGO_TEST_URI', 'npm_package_version', 'MODE', 'DEV', 'PROD',
+      'VERCEL', 'VERCEL_ENV', 'VERCEL_URL', 'AWS_LAMBDA_FUNCTION_NAME', 'RENDER', 'RENDER_EXTERNAL_URL',
+    ]);
     const undeclared = [...used].filter((k) => !declared.has(k) && !builtin.has(k));
     if (undeclared.length) {
       warn('env', `Used in ${ws}/ but absent from ${path.basename(examplePath)}: ${undeclared.join(', ')}`, examplePath);

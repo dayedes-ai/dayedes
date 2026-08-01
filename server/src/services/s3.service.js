@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { S3Client, PutObjectCommand, DeleteObjectCommand } from '@aws-sdk/client-s3';
@@ -11,7 +12,21 @@ import ApiError from '../utils/apiError.js';
 import { UPLOAD_LIMITS } from '../config/constants.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-export const UPLOAD_ROOT = path.resolve(__dirname, '../../uploads');
+
+/**
+ * Where the local-disk fallback writes when S3 is not configured.
+ *
+ * Serverless platforms (Vercel, Lambda) mount the deployment read-only and only
+ * allow writes under the OS temp dir, so `mkdir <app>/uploads` fails with EROFS
+ * and takes the whole process down at boot. Detect those runtimes and use tmp
+ * instead — ephemeral either way, and S3 is the answer for anything persistent.
+ * `UPLOAD_DIR` overrides both (e.g. a mounted volume).
+ */
+const isEphemeralFs = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
+const DEFAULT_UPLOAD_ROOT = isEphemeralFs
+  ? path.join(os.tmpdir(), 'dayedes-uploads')
+  : path.resolve(__dirname, '../../uploads');
+export const UPLOAD_ROOT = path.resolve(process.env.UPLOAD_DIR || DEFAULT_UPLOAD_ROOT);
 export const LOCAL_MOUNT = '/static';
 const LOCAL_PUT_PATH = '/api/uploads/local';
 const PRESIGN_TTL_SECONDS = 15 * 60;
@@ -141,7 +156,16 @@ export async function deleteObject(key) {
 
 export async function ensureUploadRoot() {
   if (isS3Configured()) return;
-  await fs.mkdir(UPLOAD_ROOT, { recursive: true });
+  try {
+    await fs.mkdir(UPLOAD_ROOT, { recursive: true });
+  } catch (error) {
+    // A read-only filesystem must not stop the API from serving; uploads will
+    // fail with a clear error at call time instead of killing boot.
+    logger.warn('local upload directory unavailable — configure S3 for media', {
+      path: UPLOAD_ROOT,
+      code: error.code,
+    });
+  }
 }
 
 export default {
