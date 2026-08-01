@@ -1,0 +1,149 @@
+.wrap {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  overflow: hidden;
+}
+.scroll {
+  overflow: auto;
+  max-height: var(--table-max-height, none);
+}
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--fs-table);
+}
+.table th {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  background: var(--color-surface-alt);
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  font-size: var(--fs-eyebrow);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  font-weight: 600;
+  padding: 0 var(--space-4);
+  height: 36px;
+  white-space: nowrap;
+}
+.table td {
+  height: var(--row-height);
+  padding: 0 var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+  color: var(--color-text);
+}
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.table tbody tr:hover td {
+  background: var(--color-surface-alt);
+}
+.rowSelected td {
+  background: var(--color-accent-tint) !important;
+}
+.clickable {
+  cursor: pointer;
+}
+.sortButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.sortButton:hover {
+  color: var(--color-text);
+}
+.sortActive {
+  color: var(--color-primary);
+}
+.checkCell {
+  width: 40px;
+  padding-left: var(--space-4);
+}
+.right {
+  text-align: right;
+}
+.center {
+  text-align: center;
+}
+.numeric {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.muted {
+  color: var(--color-text-muted);
+}
+.totalsRow td {
+  background: var(--color-surface-alt);
+  font-weight: 600;
+  border-top: 1px solid var(--color-border-strong);
+}
+.stateCell {
+  padding: 0 !important;
+  height: auto !important;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+  flex-wrap: wrap;
+}
+.pageControls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.pageInfo {
+  font-variant-numeric: tabular-nums;
+}
+.limitSelect {
+  height: 28px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font-size: var(--fs-xs);
+  padding: 0 var(--space-2);
+}
+
+.thumb {
+  width: 32px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-alt);
+}
+.cellStack {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+.cellSub {
+  font-size: var(--fs-eyebrow);
+  color: var(--color-text-muted);
+  letter-spacing: 0.04em;
+}
+.cellMain {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}

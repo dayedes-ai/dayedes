@@ -1,0 +1,202 @@
+.editorLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: var(--space-4);
+  align-items: start;
+}
+@media (max-width: 1000px) {
+  .editorLayout {
+    grid-template-columns: 1fr;
+  }
+}
+.sectionList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.sectionCard {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  overflow: hidden;
+}
+.sectionHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface-alt);
+  border-bottom: 1px solid var(--color-border);
+}
+.sectionTitle {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.sectionType {
+  font-size: var(--fs-eyebrow);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.sectionBody {
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.hidden {
+  opacity: 0.6;
+}
+.palette {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.paletteButton {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  cursor: pointer;
+  text-align: left;
+}
+.paletteButton:hover {
+  border-color: var(--color-primary);
+  background: var(--color-surface-alt);
+}
+.paletteLabel {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+}
+.paletteHint {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+.richToolbar {
+  display: flex;
+  gap: var(--space-1);
+  margin-bottom: var(--space-2);
+}
+.richButton {
+  height: 26px;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font-size: var(--fs-xs);
+  cursor: pointer;
+}
+.richButton:hover {
+  border-color: var(--color-primary);
+}
+.imageField {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+.imagePreview {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-alt);
+  flex: none;
+}
+.imageControls {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.listItem {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  background: var(--color-surface-alt);
+}
+.listItemHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+.linkField {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+.stickyBar {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  margin-top: var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  z-index: var(--z-sticky);
+}
+.spacer {
+  flex: 1;
+}
+.dirtyNote {
+  font-size: var(--fs-xs);
+  color: var(--color-warning);
+}
+.messageBody {
+  white-space: pre-wrap;
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+}
+.legalGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-4);
+}
+.footerColumn {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  background: var(--color-surface-alt);
+}
+.faqRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+}
+.faqQuestion {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--fs-sm);
+}
+.faqMeta {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}

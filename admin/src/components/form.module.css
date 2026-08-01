@@ -1,0 +1,222 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.label {
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.required {
+  color: var(--color-danger);
+  margin-left: 2px;
+}
+.control {
+  height: var(--control-height);
+  width: 100%;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font-size: var(--fs-sm);
+  transition: border-color var(--transition);
+}
+.control::placeholder {
+  color: var(--color-text-muted);
+  opacity: 0.7;
+}
+.control:hover:not(:disabled) {
+  border-color: var(--color-primary);
+}
+.control:disabled {
+  background: var(--color-surface-alt);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+.textarea {
+  height: auto;
+  min-height: 92px;
+  padding: var(--space-3);
+  line-height: 1.55;
+  resize: vertical;
+}
+.invalid {
+  border-color: var(--color-danger);
+}
+.hint {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 400;
+}
+.error {
+  font-size: var(--fs-xs);
+  color: var(--color-danger);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.selectWrap {
+  position: relative;
+  display: block;
+}
+.select {
+  appearance: none;
+  padding-right: var(--space-6);
+  cursor: pointer;
+}
+.selectIcon {
+  position: absolute;
+  right: var(--space-2);
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--color-text-muted);
+}
+
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-sm);
+  cursor: pointer;
+  user-select: none;
+}
+.checkbox input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.box {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-inverse);
+  transition: background var(--transition), border-color var(--transition);
+}
+.checkbox input:checked + .box,
+.checkbox input:indeterminate + .box {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+.checkbox input:focus-visible + .box {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.checkbox input:disabled + .box {
+  opacity: 0.45;
+}
+.dash {
+  width: 8px;
+  height: 2px;
+  background: currentColor;
+}
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  cursor: pointer;
+  font-size: var(--fs-sm);
+}
+.switch input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.track {
+  width: 36px;
+  height: 20px;
+  flex: none;
+  border-radius: var(--radius-pill);
+  background: var(--color-border-strong);
+  position: relative;
+  transition: background var(--transition);
+}
+.thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition);
+}
+.switch input:checked + .track {
+  background: var(--color-accent);
+}
+.switch input:checked + .track .thumb {
+  transform: translateX(16px);
+}
+.switch input:focus-visible + .track {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.switch input:disabled + .track {
+  opacity: 0.5;
+}
+
+.money {
+  position: relative;
+}
+.moneyPrefix {
+  position: absolute;
+  left: var(--space-3);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+  pointer-events: none;
+}
+.moneyInput {
+  padding-left: var(--space-6);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.dateRange {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+.presets {
+  display: flex;
+  gap: var(--space-1);
+}
+.preset {
+  height: var(--control-height);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-xs);
+  cursor: pointer;
+  color: var(--color-text-muted);
+}
+.preset:hover {
+  border-color: var(--color-primary);
+  color: var(--color-text);
+}
+.presetActive {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+.dateInput {
+  width: 150px;
+}

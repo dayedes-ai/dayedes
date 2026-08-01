@@ -1,0 +1,154 @@
+.dropzone {
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-alt);
+  padding: var(--space-6);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+}
+.dropzone:hover,
+.dropzone:focus-visible {
+  border-color: var(--color-primary);
+  background: var(--color-surface);
+}
+.active {
+  border-color: var(--color-accent);
+  background: var(--color-accent-tint);
+  color: var(--color-primary);
+}
+.reject {
+  border-color: var(--color-danger);
+  background: var(--color-danger-tint);
+  color: var(--color-danger);
+}
+.dropTitle {
+  font-size: var(--fs-sm);
+  color: var(--color-text);
+  font-weight: 500;
+}
+.dropHint {
+  font-size: var(--fs-xs);
+}
+.compact {
+  padding: var(--space-4);
+}
+.disabled {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.progressList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+.progressRow {
+  display: grid;
+  grid-template-columns: 1fr 46px;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--fs-xs);
+}
+.progressName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-text-muted);
+}
+.progressTrack {
+  grid-column: 1 / -1;
+  height: 3px;
+  background: var(--color-border);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+.progressBar {
+  height: 100%;
+  background: var(--color-accent);
+  transition: width 160ms linear;
+}
+.progressPct {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+.uploadError {
+  color: var(--color-danger);
+  font-size: var(--fs-xs);
+  margin-top: var(--space-2);
+}
+
+.sortableList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.sortableItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+.dragging {
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-accent);
+  opacity: 0.9;
+}
+.handle {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  background: none;
+  color: var(--color-text-muted);
+  cursor: grab;
+  border-radius: var(--radius-sm);
+  flex: none;
+}
+.handle:hover {
+  background: var(--color-surface-alt);
+  color: var(--color-text);
+}
+.itemBody {
+  flex: 1;
+  min-width: 0;
+}
+.moveButtons {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.moveButton {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  padding: 0;
+}
+.moveButton:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+.moveButton:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}

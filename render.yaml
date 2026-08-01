@@ -1,0 +1,140 @@
+# ---------------------------------------------------------------------------
+# Dayedes — Render blueprint
+#
+#   1. Create a MongoDB Atlas cluster (Render has no managed MongoDB) and copy
+#      its connection string.
+#   2. In Render: New → Blueprint → point at this repository.
+#   3. Fill in the variables marked `sync: false` in the dashboard:
+#      MONGODB_URI, CORS_ORIGINS, and (optionally) the AWS / Razorpay / SMTP keys.
+#   4. Seed once from a shell:  npm run seed -w server -- --fresh
+#
+# The API listens on $PORT, exits cleanly on SIGTERM and answers /api/health.
+# ---------------------------------------------------------------------------
+services:
+  # ------------------------------------------------------------------ API --
+  - type: web
+    name: dayedes-api
+    runtime: node
+    plan: starter
+    region: singapore
+    branch: main
+    rootDir: .
+    buildCommand: npm ci --workspace server --include-workspace-root
+    startCommand: npm start --workspace server
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: NODE_ENV
+        value: production
+      # Render injects PORT; the server reads process.env.PORT.
+      - key: MONGODB_URI
+        sync: false            # mongodb+srv://… from Atlas
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: JWT_ACCESS_EXPIRES
+        value: 15m
+      - key: JWT_REFRESH_EXPIRES
+        value: 30d
+      # Comma-separated list of the deployed storefront + admin origins.
+      - key: CORS_ORIGINS
+        sync: false
+      - key: STOREFRONT_URL
+        fromService:
+          type: web
+          name: dayedes-storefront
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: ADMIN_URL
+        fromService:
+          type: web
+          name: dayedes-admin
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: PUBLIC_BASE_URL
+        fromService:
+          type: web
+          name: dayedes-api
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: LOG_LEVEL
+        value: info
+      # --- Media. Leave blank to keep the local-disk fallback (ephemeral on
+      #     Render, fine for a demo). Set all four to switch to S3.
+      - key: AWS_REGION
+        value: ap-south-1
+      - key: AWS_ACCESS_KEY_ID
+        sync: false
+      - key: AWS_SECRET_ACCESS_KEY
+        sync: false
+      - key: S3_BUCKET
+        sync: false
+      - key: S3_PUBLIC_BASE_URL
+        sync: false
+      # --- Payments. Blank = stub mode; cash on delivery still works.
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: RAZORPAY_WEBHOOK_SECRET
+        sync: false
+      # --- Mail. Blank = console transport.
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: MAIL_FROM
+        value: Dayedes <no-reply@dayedes.com>
+      # --- Seed superadmin, used by `npm run seed -w server`.
+      - key: SEED_ADMIN_EMAIL
+        sync: false
+      - key: SEED_ADMIN_PASSWORD
+        sync: false
+
+  # ----------------------------------------------------------- Storefront --
+  - type: web
+    name: dayedes-storefront
+    runtime: static
+    branch: main
+    rootDir: .
+    buildCommand: npm ci && npm run build --workspace storefront
+    staticPublishPath: storefront/dist
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: VITE_API_URL
+        fromService:
+          type: web
+          name: dayedes-api
+          envVarKey: RENDER_EXTERNAL_URL
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+
+  # ---------------------------------------------------------------- Admin --
+  - type: web
+    name: dayedes-admin
+    runtime: static
+    branch: main
+    rootDir: .
+    buildCommand: npm ci && npm run build --workspace admin
+    staticPublishPath: admin/dist
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: VITE_API_URL
+        fromService:
+          type: web
+          name: dayedes-api
+          envVarKey: RENDER_EXTERNAL_URL
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

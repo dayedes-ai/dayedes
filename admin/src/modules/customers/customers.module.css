@@ -1,0 +1,111 @@
+.queueGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: var(--space-4);
+}
+.applicant {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+.applicantHead {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  display: grid;
+  place-items: center;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  flex: none;
+}
+.applicantName {
+  font-weight: 600;
+  font-size: var(--fs-sm);
+}
+.applicantMeta {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+.reason {
+  border-left: 2px solid var(--color-accent);
+  padding-left: var(--space-3);
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+  white-space: pre-wrap;
+}
+.applicantActions {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: auto;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+@media (max-width: 1000px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.defList {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-2) var(--space-4);
+  font-size: var(--fs-sm);
+  margin: 0;
+}
+.defList dt {
+  color: var(--color-text-muted);
+}
+.defList dd {
+  margin: 0;
+  word-break: break-word;
+}
+.tagList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 2px var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-xs);
+  background: var(--color-surface-alt);
+}
+.tagRemove {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+  color: var(--color-text-muted);
+  line-height: 1;
+}
+.selectionBar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}

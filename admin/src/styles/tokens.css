@@ -1,0 +1,104 @@
+/* Dayedes design tokens — see docs/BRAND.md. Components must only use the
+   semantic aliases below, never raw hex values. */
+:root {
+  /* Brand palette */
+  --dyd-indigo: #1f2a44;
+  --dyd-indigo-700: #2b3959;
+  --dyd-indigo-900: #151d30;
+  --dyd-sage: #a3b18a;
+  --dyd-sage-600: #8b9b72;
+  --dyd-sage-100: #edf1e6;
+  --dyd-warm-gray: #e6e4e1;
+  --dyd-warm-gray-50: #f7f6f4;
+  --dyd-charcoal: #555857;
+  --dyd-ink: #141518;
+  --dyd-white: #ffffff;
+  --dyd-danger: #b3261e;
+  --dyd-warning: #b87a2b;
+  --dyd-success: #4c6b45;
+
+  /* Semantic aliases */
+  --color-bg: var(--dyd-warm-gray-50);
+  --color-surface: var(--dyd-white);
+  --color-surface-alt: var(--dyd-warm-gray-50);
+  --color-border: var(--dyd-warm-gray);
+  --color-border-strong: #cfccc7;
+  --color-text: var(--dyd-ink);
+  --color-text-muted: var(--dyd-charcoal);
+  --color-text-inverse: var(--dyd-white);
+  --color-primary: var(--dyd-indigo);
+  --color-primary-hover: var(--dyd-indigo-700);
+  --color-primary-deep: var(--dyd-indigo-900);
+  --color-accent: var(--dyd-sage);
+  --color-accent-hover: var(--dyd-sage-600);
+  --color-accent-tint: var(--dyd-sage-100);
+  --color-focus: var(--dyd-indigo);
+  --color-danger: var(--dyd-danger);
+  --color-danger-tint: #f7e7e6;
+  --color-danger-hover: #92201a;
+  --color-warning: var(--dyd-warning);
+  --color-warning-tint: #f7eee1;
+  --color-success: var(--dyd-success);
+  --color-success-tint: var(--dyd-sage-100);
+
+  /* Admin chrome */
+  --color-sidebar: var(--dyd-indigo-900);
+  --color-sidebar-hover: var(--dyd-indigo);
+  --color-sidebar-text: #c9cede;
+  --color-sidebar-text-active: var(--dyd-white);
+  --color-sidebar-border: #24304a;
+  --sidebar-width: 248px;
+  --sidebar-width-collapsed: 64px;
+  --topbar-height: 56px;
+
+  /* Type */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display',
+    'Helvetica Neue', 'Segoe UI', Inter, Roboto, Arial, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display',
+    'Helvetica Neue', 'Segoe UI', Inter, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace;
+
+  --fs-display: clamp(2.75rem, 6vw, 4.5rem);
+  --fs-h1: clamp(2rem, 4vw, 3rem);
+  --fs-h2: clamp(1.5rem, 2.6vw, 2rem);
+  --fs-h3: 1.25rem;
+  --fs-body: 1rem;
+  --fs-sm: 0.875rem;
+  --fs-xs: 0.75rem;
+  --fs-eyebrow: 0.6875rem;
+  --fs-2xs: 0.625rem;
+  --fs-table: 0.8125rem;
+  --lh-body: 1.65;
+  --tracking-tight: -0.02em;
+  --tracking-wide: 0.12em;
+  --tracking-eyebrow: 0.18em;
+
+  /* Space / radius / elevation */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgba(20, 21, 24, 0.06);
+  --shadow-md: 0 4px 16px rgba(20, 21, 24, 0.08);
+  --shadow-lg: 0 12px 40px rgba(20, 21, 24, 0.12);
+  --container: 1440px;
+  --container-narrow: 880px;
+  --gutter: clamp(16px, 4vw, 48px);
+  --transition: 220ms cubic-bezier(0.4, 0, 0.2, 1);
+  --row-height: 40px;
+  --control-height: 34px;
+  --z-sticky: 20;
+  --z-drawer: 60;
+  --z-modal: 70;
+  --z-toast: 90;
+}

@@ -1,0 +1,125 @@
+/* Dayedes design tokens — BRAND.md is the source of truth. */
+:root {
+  /* ---- Palette ---- */
+  --dyd-indigo: #1F2A44;
+  --dyd-indigo-700: #2B3959;
+  --dyd-indigo-900: #151D30;
+  --dyd-sage: #A3B18A;
+  --dyd-sage-600: #8B9B72;
+  --dyd-sage-100: #EDF1E6;
+  --dyd-warm-gray: #E6E4E1;
+  --dyd-warm-gray-50: #F7F6F4;
+  --dyd-charcoal: #555857;
+  --dyd-ink: #141518;
+  --dyd-white: #FFFFFF;
+  --dyd-danger: #B3261E;
+  --dyd-warning: #B87A2B;
+  --dyd-success: #4C6B45;
+
+  /* ---- Semantic aliases (components use ONLY these) ---- */
+  --color-bg: var(--dyd-warm-gray-50);
+  --color-surface: var(--dyd-white);
+  --color-surface-alt: var(--dyd-sage-100);
+  --color-border: var(--dyd-warm-gray);
+  --color-border-strong: #CFCCC7;
+  --color-text: var(--dyd-ink);
+  --color-text-muted: var(--dyd-charcoal);
+  --color-text-inverse: var(--dyd-white);
+  --color-primary: var(--dyd-indigo);
+  --color-primary-hover: var(--dyd-indigo-700);
+  --color-primary-pressed: var(--dyd-indigo-900);
+  --color-accent: var(--dyd-sage);
+  --color-accent-hover: var(--dyd-sage-600);
+  --color-focus: var(--dyd-indigo);
+  --color-danger: var(--dyd-danger);
+  --color-danger-tint: #FBECEB;
+  --color-danger-hover: #92201A;
+  --color-text-placeholder: #9A9894;
+  --color-skeleton-highlight: #F0EEEB;
+  --color-warning: var(--dyd-warning);
+  --color-warning-tint: #FAF1E4;
+  --color-success: var(--dyd-success);
+  --color-success-tint: var(--dyd-sage-100);
+  --color-overlay: rgba(20, 21, 24, 0.44);
+
+  /* ---- Typography ---- */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "Helvetica Neue", "Segoe UI", Inter, Roboto, Arial, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display",
+    "Helvetica Neue", "Segoe UI", Inter, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+
+  --fs-display: clamp(2.75rem, 6vw, 4.5rem);
+  --fs-h1: clamp(2rem, 4vw, 3rem);
+  --fs-h2: clamp(1.5rem, 2.6vw, 2rem);
+  --fs-h3: 1.25rem;
+  --fs-body: 1rem;
+  --fs-sm: 0.875rem;
+  --fs-xs: 0.75rem;
+  --fs-eyebrow: 0.6875rem;
+  --fs-2xs: 0.625rem;
+
+  --fw-light: 300;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+
+  --lh-tight: 1.1;
+  --lh-snug: 1.3;
+  --lh-body: 1.65;
+
+  --tracking-tight: -0.02em;
+  --tracking-snug: -0.01em;
+  --tracking-wide: 0.12em;
+  --tracking-wider: 0.18em;
+  --tracking-caps: 0.08em;
+
+  /* ---- Space ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+
+  /* ---- Radius & elevation ---- */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgba(20, 21, 24, 0.06);
+  --shadow-md: 0 4px 16px rgba(20, 21, 24, 0.08);
+  --shadow-lg: 0 12px 40px rgba(20, 21, 24, 0.12);
+
+  /* ---- Layout ---- */
+  --container: 1440px;
+  --container-narrow: 880px;
+  --gutter: clamp(16px, 4vw, 48px);
+  --header-height: 68px;
+  --announcement-height: 34px;
+
+  /* ---- Motion ---- */
+  --transition: 220ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-image: 600ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ---- Z-index ladder ---- */
+  --z-header: 100;
+  --z-megamenu: 110;
+  --z-overlay: 200;
+  --z-drawer: 210;
+  --z-modal: 220;
+  --z-toast: 300;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition: 1ms linear;
+    --transition-slow: 1ms linear;
+    --transition-image: 1ms linear;
+  }
+}

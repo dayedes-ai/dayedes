@@ -1,0 +1,139 @@
+@import './reset.css';
+@import './tokens.css';
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  font-weight: var(--fw-regular);
+}
+
+::selection {
+  background: var(--dyd-indigo);
+  color: var(--dyd-white);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+:focus:not(:focus-visible) { outline: none; }
+
+/* ---------- Layout helpers ---------- */
+.dyd-container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.dyd-container-narrow {
+  width: 100%;
+  max-width: var(--container-narrow);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.dyd-section {
+  padding-block: clamp(var(--space-7), 7vw, var(--space-9));
+}
+
+.dyd-stack > * + * { margin-top: var(--space-4); }
+
+/* ---------- Type helpers ---------- */
+.dyd-display,
+.dyd-h1,
+.dyd-h2 {
+  font-family: var(--font-display);
+  font-weight: var(--fw-light);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--lh-tight);
+}
+
+.dyd-display { font-size: var(--fs-display); }
+.dyd-h1 { font-size: var(--fs-h1); }
+.dyd-h2 { font-size: var(--fs-h2); font-weight: var(--fw-regular); letter-spacing: var(--tracking-snug); line-height: var(--lh-snug); }
+
+.dyd-h3 {
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--tracking-snug);
+  line-height: var(--lh-snug);
+}
+
+.dyd-eyebrow {
+  font-size: var(--fs-eyebrow);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+.dyd-muted { color: var(--color-text-muted); }
+.dyd-small { font-size: var(--fs-sm); }
+
+.dyd-prose { max-width: 68ch; }
+.dyd-prose > * + * { margin-top: var(--space-4); }
+.dyd-prose h2 {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-light);
+  letter-spacing: var(--tracking-snug);
+  line-height: var(--lh-snug);
+  margin-top: var(--space-7);
+}
+.dyd-prose h3 {
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-medium);
+  margin-top: var(--space-6);
+}
+.dyd-prose ul,
+.dyd-prose ol { padding-left: var(--space-5); }
+.dyd-prose li + li { margin-top: var(--space-2); }
+.dyd-prose a { text-decoration: underline; text-underline-offset: 3px; }
+.dyd-prose strong { font-weight: var(--fw-semibold); }
+
+/* ---------- Utilities ---------- */
+.dyd-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.dyd-skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: -100px;
+  z-index: 400;
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  padding: var(--space-3) var(--space-5);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  transition: top var(--transition);
+}
+.dyd-skip-link:focus { top: var(--space-4); }
+
+.dyd-no-scroll { overflow: hidden; }
+
+/* ---------- Toast overrides (react-hot-toast) ---------- */
+.dyd-toast {
+  border-radius: var(--radius-sm) !important;
+  border: 1px solid var(--color-border) !important;
+  box-shadow: var(--shadow-md) !important;
+  font-size: var(--fs-sm) !important;
+  color: var(--color-text) !important;
+  background: var(--color-surface) !important;
+  padding: var(--space-3) var(--space-4) !important;
+}
