@@ -20,12 +20,36 @@ const queryClient = new QueryClient({
   },
 });
 
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <QueryClientProvider client={queryClient}>
-      <BrowserRouter>
-        <App />
-      </BrowserRouter>
-    </QueryClientProvider>
-  </StrictMode>,
-);
+/**
+ * Demo mode. The only place in the app that reads the flag.
+ *
+ * `import.meta.env.VITE_DEMO` is replaced at build time, so in a normal build
+ * this collapses to a false branch and Rollup drops both the branch and the
+ * dynamic imports — no fixture ever reaches `dist/`. The banner is always
+ * mounted; without demo mode it is a component that returns `null`.
+ */
+async function bootstrap() {
+  let DemoBanner = () => null;
+
+  if (import.meta.env.VITE_DEMO === 'true') {
+    const [demo, banner] = await Promise.all([
+      import('./lib/demo'),
+      import('./lib/demo/DemoBanner'),
+    ]);
+    await demo.installDemo();
+    DemoBanner = banner.default;
+  }
+
+  createRoot(document.getElementById('root')).render(
+    <StrictMode>
+      <QueryClientProvider client={queryClient}>
+        <BrowserRouter>
+          <DemoBanner />
+          <App />
+        </BrowserRouter>
+      </QueryClientProvider>
+    </StrictMode>,
+  );
+}
+
+bootstrap();

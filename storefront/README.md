@@ -50,6 +50,75 @@ every request.
 
 ---
 
+## Demo mode
+
+A build-time flag that runs the whole storefront **without a backend**, for a static review
+deploy. Off by default and fully dead-code-eliminated from normal builds.
+
+```bash
+VITE_DEMO=true npm run build   # demo build — no API needed
+npm run build                  # normal build — zero demo code in dist/
+VITE_DEMO=true npm run dev     # same thing against the dev server
+```
+
+**How it works.** `src/main.jsx` is the only file in the app that reads the flag. When it is
+`"true"` it dynamically imports `src/lib/demo/` and swaps a single thing — `http.defaults.adapter`
+on the axios instance in `src/lib/api.js`. Every interceptor keeps working untouched: Bearer
+injection, the `{ success, data, meta }` unwrap, `ApiError` mapping, the 401 refresh queue. From
+their point of view the network simply answered. Vite replaces the flag with a string literal at
+build time, so a plain `npm run build` drops the branch *and* the dynamic import.
+
+```
+src/lib/demo/
+  index.js        installDemo() — installs the adapter, seeds the store, signs the user in
+  adapter.js      axios adapter: { method, url, params, data } → a handler, with 120–320ms latency
+  routes.js       the route table, paths exactly as in docs/API_CONTRACT.md
+  store.js        mutable in-memory state: catalogue, cart pricing engine, checkout, orders
+  data.js         fixtures — 24 products, 6 categories, 4 collections, 12 orders, all 9 CMS pages
+  DemoBanner.jsx  the bar, with the persona switcher
+```
+
+**What actually works.** Not stubs — the store computes for real:
+
+- `GET /products` honours `q, category, collection, size, color, minPrice, maxPrice, tags, sort,
+  page, limit` and returns `meta.facets` computed over the filtered set, so the filter rail
+  narrows as you click. A parent category rolls up its children.
+- `/products/search/suggest` does real substring matching across products, categories and
+  collections.
+- The bag adds, updates against variant stock, removes and clears. `WELCOME10` and `SHIPFREE`
+  apply; `ATELIER1500` fails below its ₹20,000 minimum and `RESORT25` fails as expired, each with
+  the message the server would send. Shipping options and the free-shipping threshold are live.
+- Checkout runs end to end: `POST /checkout/session` → `/checkout/complete` creates a real order,
+  decrements inventory and empties the bag. The order appears at `/checkout/success/:orderNumber`
+  and under `/account/orders` with a status timeline. Cancelling restocks.
+- `GET /payments/methods` returns COD enabled and Razorpay disabled, matching the current build.
+- The address book is full CRUD and persists for the session.
+
+Mutations really mutate and are visible on the next read. State is memory-only and resets on
+reload — the banner says so. An unmatched endpoint rejects with a 404 that names the method and
+path rather than resolving to `undefined`.
+
+**The persona switcher.** The approval gate is the most distinctive thing about this storefront and
+a reviewer cannot see it if they are permanently approved. The demo bar carries three one-click
+personas:
+
+| Persona | Lands on | What it demonstrates |
+|---|---|---|
+| **Approved** | `/` | The full catalogue, bag and checkout |
+| **Pending** | `/register/pending` | The waiting room, with the application reason on file |
+| **Rejected** | `/account-unavailable` | The blocked screen, with the reason we gave |
+
+Switching swaps the user behind `GET /auth/me`, clears the query cache and routes. The choice is
+kept in `sessionStorage`, so signing out from the waiting room and back in does not silently drop
+you back to the approved customer.
+
+The bar is mounted unconditionally from `main.jsx` and renders `null` unless demo mode installed
+itself, so no component in the app contains an `if (demo)`. Its CSS is injected at runtime from the
+same design tokens as the rest of the storefront, and it offsets the app shell by its own measured
+height so it never covers the header. It is dismissible for the session.
+
+---
+
 ## Architecture
 
 ```
@@ -62,6 +131,7 @@ src/
               cn.js         classname joiner
               constants.js  sort options, statuses, Indian states, colour swatches, size guide
               fallbackContent.js  editorial fallbacks for every CMS-driven page
+              demo/         backend-free demo mode (see above) — never in a normal build
   context/    AuthContext · CartContext · UIContext · WishlistContext
   components/ layout · ui · product · cart · search · home · account · auth
   pages/      25 route components, all lazily imported in routes.jsx
@@ -123,3 +193,8 @@ always server state** — `GET /api/cart` is the single source of truth.
 
 `vercel.json` rewrites every path to `/index.html` for the SPA router and sets immutable
 caching on hashed assets. Set `VITE_API_URL` in the project environment.
+
+For a **review deploy with no backend**, set `VITE_DEMO=true` in the Vercel project environment
+instead (leave `VITE_API_URL` blank — nothing reaches the network). Keep it unset on any
+environment that talks to a real API; the demo module is dropped from the bundle entirely when the
+flag is absent.
